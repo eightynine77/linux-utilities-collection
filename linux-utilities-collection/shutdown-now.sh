@@ -1,7 +1,20 @@
 #!/bin/bash
 
+# this script shuts down your system
+# NOTE: you must use a linux distro that supports systemctl or have systemctl installed
+
 # you can also run this script from a .desktop file by using this command for the Exec:
-# gnome-terminal -- /bin/bash -c "path_to_the_shutdown-now.sh_script"
+# Exec=/linux_programs/terminal_programs/shutdown-now.sh
+# add it like this: 
+# [Desktop Entry]
+# Version=1.0
+# Type=Application
+# Name=shutdown
+# Comment=Power off the computer
+# Exec=/linux_programs/terminal_programs/shutdown-now.sh
+# Icon=system-shutdown
+# Terminal=true
+# Categories=System;
 
 while true; do
     echo shutdown menu
@@ -9,7 +22,8 @@ while true; do
     echo ""
     echo "[a] shutdown"
     echo "[s] restart"
-    echo "[d] cancel"
+    echo "[d] sleep"
+    echo "[f] cancel"
     echo -n "> "
     IFS= read -n1 choice
     echo
@@ -25,13 +39,15 @@ echo restarting system...
 systemctl reboot
 break 
 ;; 
-        d|D) break ;;     
+d|D) 
+echo 'putting the system into sleep/suspend...'
+systemctl suspend
+break 
+;; 
+        f|F) break ;;     
         *) 
 echo "invalid choice"
 continue 
 ;;    
     esac
 done
-
-#this script shuts down your system
-#NOTE: you must use a linux distro that supports systemctl or have systemctl installed
