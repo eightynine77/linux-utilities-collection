@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# as the script's filename suggests, this thing uses ooniprobe to bulk scan websites from a file 
+# to see if they are blocked or not in the country you live in
+
 # Check arguments
 if [ $# -ne 1 ]; then
     echo "usage: ./ooniscan.sh <website-list.txt>"
