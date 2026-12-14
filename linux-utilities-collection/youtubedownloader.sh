@@ -49,9 +49,9 @@ DownloadWithThumbnail() {
     
     echo -e "\ndownloading with thumbnail...\n"
     if [[ -n "$COOKIES_PARAM" ]]; then
-        "$YTDLP" --cookies "$COOKIES_PARAM" -f "$format" --embed-thumbnail "$URL"
+        "$YTDLP" --cookies "$COOKIES_PARAM" -f $format --embed-thumbnail "$URL"
     else
-        "$YTDLP" -f "$format" --embed-thumbnail "$URL"
+        "$YTDLP" -f $format --embed-thumbnail "$URL"
     fi
     theend
 }
@@ -65,9 +65,9 @@ DownloadWithoutThumbnail() {
     
     echo -e "\ndownloading...\n"
     if [[ -n "$COOKIES_PARAM" ]]; then
-        "$YTDLP" --cookies "$COOKIES_PARAM" -f "$format" "$URL"
+        "$YTDLP" --cookies "$COOKIES_PARAM" -f $format "$URL"
     else
-        "$YTDLP" -f "$format" "$URL"
+        "$YTDLP" -f $format "$URL"
     fi
     theend
 }
